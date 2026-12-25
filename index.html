@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181a1f">
+  <title>Deutsch Train — B1 / B1–B2 Test</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" id="homeBrand" type="button" aria-label="Zur Startseite">
+      <span class="brand-mark">D</span>
+      <span>Deutsch<span class="brand-accent">Train</span></span>
+    </button>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Theme wechseln">
+      <span class="theme-icon" id="themeIcon" aria-hidden="true">◐</span>
+      <span id="themeLabel">Dunkel</span>
+    </button>
+  </header>
+
+  <main id="app">
+    <section class="screen selection-screen active" id="selectionScreen" aria-labelledby="selectionTitle">
+      <div class="hero-copy">
+        <p class="eyebrow">Deutschkompetenz prüfen</p>
+        <h1 id="selectionTitle">Wähle deinen <span>Test</span></h1>
+        <p class="hero-text">Beantworte 100 Fragen in 60 Minuten. Jede Antwort wird sofort ausgewertet.</p>
+      </div>
+
+      <div class="test-grid">
+        <button class="test-card" type="button" data-test="b1">
+          <span class="card-number">01</span>
+          <div class="card-content">
+            <span class="level-pill">Niveau B1</span>
+            <h2>B1-Test</h2>
+            <p>Alltag, Beruf, Grammatik und Lesen auf sicherem B1-Niveau.</p>
+            <span class="card-meta"><b>100</b> Fragen <i></i> <b>60</b> Minuten</span>
+          </div>
+          <span class="card-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <button class="test-card test-card-dark" type="button" data-test="b2">
+          <span class="card-number">02</span>
+          <div class="card-content">
+            <span class="level-pill">Niveau B1–B2</span>
+            <h2>B1–B2-Test</h2>
+            <p>Komplexere Texte, Nuancen und anspruchsvollere Strukturen.</p>
+            <span class="card-meta"><b>100</b> Fragen <i></i> <b>60</b> Minuten</span>
+          </div>
+          <span class="card-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="screen quiz-screen" id="quizScreen" aria-live="polite">
+      <div class="quiz-layout">
+        <aside class="question-nav" aria-label="Fragen-Navigation">
+          <div class="nav-heading">
+            <span id="navTestName">B1-Test</span>
+            <span id="navProgress">0 / 100</span>
+          </div>
+          <div class="number-grid" id="numberGrid"></div>
+        </aside>
+
+        <article class="quiz-main">
+          <div class="quiz-toolbar">
+            <button class="text-button" id="exitTest" type="button">← Zur Startseite</button>
+            <div class="timer" id="timer" role="timer" aria-label="Verbleibende Zeit">
+              <span class="timer-dot"></span>
+              <span id="timerText">60:00</span>
+            </div>
+          </div>
+
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+          <div class="question-area">
+            <div class="question-kicker" id="questionKicker">FRAGE 1</div>
+            <h2 id="questionText"></h2>
+            <div class="options" id="options"></div>
+          </div>
+
+          <div class="quiz-actions">
+            <button class="button button-secondary" id="prevButton" type="button">← Zurück</button>
+            <button class="button button-primary" id="nextButton" type="button">Weiter →</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="screen result-screen" id="resultScreen">
+      <div class="result-card">
+        <p class="eyebrow" id="resultEyebrow">Testergebnis</p>
+        <h1 id="resultTitle">Gut gemacht!</h1>
+
+        <div class="score-row">
+          <div class="score-ring" id="scoreRing">
+            <div><strong id="scorePercent">0%</strong><span>Ergebnis</span></div>
+          </div>
+          <div class="score-details">
+            <p><span>Erreichte Punkte</span><strong id="scorePoints">0 / 100</strong></p>
+            <p><span>Richtige Antworten</span><strong id="correctCount">0</strong></p>
+            <p><span>Falsche Antworten</span><strong id="wrongCount">0</strong></p>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button class="button button-primary" id="retryButton" type="button">Noch einmal</button>
+          <button class="button button-secondary" id="homeButton" type="button">Zur Startseite</button>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-heading">
+          <div>
+            <p class="eyebrow">Auswertung</p>
+            <h2>Alle Antworten</h2>
+          </div>
+          <span id="reviewCount">100 Fragen</span>
+        </div>
+        <div class="review-list" id="reviewList"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
